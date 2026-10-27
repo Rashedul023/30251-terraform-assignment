@@ -1,0 +1,594 @@
+# data.aws_iam_policy_document.app:
+data "aws_iam_policy_document" "app" {
+    id            = "1891810011"
+    json          = jsonencode(
+        {
+            Statement = [
+                {
+                    Action   = "s3:ListBucket"
+                    Effect   = "Allow"
+                    Resource = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2"
+                },
+                {
+                    Action   = [
+                        "s3:PutObject",
+                        "s3:GetObject",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2/*"
+                },
+                {
+                    Action   = [
+                        "dynamodb:Query",
+                        "dynamodb:PutItem",
+                        "dynamodb:GetItem",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "arn:aws:dynamodb:ap-southeast-2:672027759425:table/bjit-30251-tfassign-dev-config-table-apse2"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    minified_json = jsonencode(
+        {
+            Statement = [
+                {
+                    Action   = "s3:ListBucket"
+                    Effect   = "Allow"
+                    Resource = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2"
+                },
+                {
+                    Action   = [
+                        "s3:PutObject",
+                        "s3:GetObject",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2/*"
+                },
+                {
+                    Action   = [
+                        "dynamodb:Query",
+                        "dynamodb:PutItem",
+                        "dynamodb:GetItem",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "arn:aws:dynamodb:ap-southeast-2:672027759425:table/bjit-30251-tfassign-dev-config-table-apse2"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    version       = "2012-10-17"
+
+    statement {
+        actions       = [
+            "s3:ListBucket",
+        ]
+        effect        = "Allow"
+        not_actions   = []
+        not_resources = []
+        resources     = [
+            "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2",
+        ]
+        sid           = null
+    }
+    statement {
+        actions       = [
+            "s3:GetObject",
+            "s3:PutObject",
+        ]
+        effect        = "Allow"
+        not_actions   = []
+        not_resources = []
+        resources     = [
+            "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2/*",
+        ]
+        sid           = null
+    }
+    statement {
+        actions       = [
+            "dynamodb:GetItem",
+            "dynamodb:PutItem",
+            "dynamodb:Query",
+        ]
+        effect        = "Allow"
+        not_actions   = []
+        not_resources = []
+        resources     = [
+            "arn:aws:dynamodb:ap-southeast-2:672027759425:table/bjit-30251-tfassign-dev-config-table-apse2",
+        ]
+        sid           = null
+    }
+}
+
+# data.aws_vpc.default:
+data "aws_vpc" "default" {
+    arn                                  = "arn:aws:ec2:ap-southeast-2:672027759425:vpc/vpc-03b03477c8b77383c"
+    cidr_block                           = "172.31.0.0/16"
+    cidr_block_associations              = [
+        {
+            association_id = "vpc-cidr-assoc-0c28d747dac76d366"
+            cidr_block     = "172.31.0.0/16"
+            state          = "associated"
+        },
+    ]
+    default                              = true
+    dhcp_options_id                      = "dopt-0321be91ddb3f0bc1"
+    enable_dns_hostnames                 = true
+    enable_dns_support                   = true
+    enable_network_address_usage_metrics = false
+    id                                   = "vpc-03b03477c8b77383c"
+    instance_tenancy                     = "default"
+    ipv6_association_id                  = null
+    ipv6_cidr_block                      = null
+    main_route_table_id                  = "rtb-095c476b36244cb0f"
+    owner_id                             = "672027759425"
+    tags                                 = {}
+}
+
+# aws_cloudwatch_log_group.app["app"]:
+resource "aws_cloudwatch_log_group" "app" {
+    arn               = "arn:aws:logs:ap-southeast-2:672027759425:log-group:/bjit-30251-tfassign-dev/app"
+    id                = "/bjit-30251-tfassign-dev/app"
+    kms_key_id        = null
+    log_group_class   = "STANDARD"
+    name              = "/bjit-30251-tfassign-dev/app"
+    name_prefix       = null
+    retention_in_days = 7
+    skip_destroy      = false
+    tags              = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all          = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+}
+
+# aws_cloudwatch_log_group.app["worker"]:
+resource "aws_cloudwatch_log_group" "app" {
+    arn               = "arn:aws:logs:ap-southeast-2:672027759425:log-group:/bjit-30251-tfassign-dev/worker"
+    id                = "/bjit-30251-tfassign-dev/worker"
+    kms_key_id        = null
+    log_group_class   = "STANDARD"
+    name              = "/bjit-30251-tfassign-dev/worker"
+    name_prefix       = null
+    retention_in_days = 7
+    skip_destroy      = false
+    tags              = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all          = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+}
+
+# aws_dynamodb_table.config[0]:
+resource "aws_dynamodb_table" "config" {
+    arn                         = "arn:aws:dynamodb:ap-southeast-2:672027759425:table/bjit-30251-tfassign-dev-config-table-apse2"
+    billing_mode                = "PAY_PER_REQUEST"
+    deletion_protection_enabled = false
+    hash_key                    = "id"
+    id                          = "bjit-30251-tfassign-dev-config-table-apse2"
+    name                        = "bjit-30251-tfassign-dev-config-table-apse2"
+    read_capacity               = 0
+    stream_arn                  = null
+    stream_enabled              = false
+    stream_label                = null
+    stream_view_type            = null
+    table_class                 = "STANDARD"
+    tags                        = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all                    = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    write_capacity              = 0
+
+    attribute {
+        name = "id"
+        type = "S"
+    }
+
+    point_in_time_recovery {
+        enabled                 = false
+        recovery_period_in_days = 0
+    }
+
+    ttl {
+        attribute_name = null
+        enabled        = false
+    }
+}
+
+# aws_iam_policy.app[0]:
+resource "aws_iam_policy" "app" {
+    arn              = "arn:aws:iam::672027759425:policy/bjit-30251-tfassign-dev-app-policy-apse2"
+    attachment_count = 0
+    description      = null
+    id               = "arn:aws:iam::672027759425:policy/bjit-30251-tfassign-dev-app-policy-apse2"
+    name             = "bjit-30251-tfassign-dev-app-policy-apse2"
+    name_prefix      = null
+    path             = "/"
+    policy           = jsonencode(
+        {
+            Statement = [
+                {
+                    Action   = "s3:ListBucket"
+                    Effect   = "Allow"
+                    Resource = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2"
+                },
+                {
+                    Action   = [
+                        "s3:PutObject",
+                        "s3:GetObject",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2/*"
+                },
+                {
+                    Action   = [
+                        "dynamodb:Query",
+                        "dynamodb:PutItem",
+                        "dynamodb:GetItem",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "arn:aws:dynamodb:ap-southeast-2:672027759425:table/bjit-30251-tfassign-dev-config-table-apse2"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    policy_id        = "ANPAZY57Z2NA4HSTYEZI5"
+    tags             = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all         = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+}
+
+# aws_iam_role.app[0]:
+resource "aws_iam_role" "app" {
+    arn                   = "arn:aws:iam::672027759425:role/bjit-30251-tfassign-dev-app-role-apse2"
+    assume_role_policy    = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "ec2.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date           = "2026-10-27T04:50:41Z"
+    description           = null
+    force_detach_policies = false
+    id                    = "bjit-30251-tfassign-dev-app-role-apse2"
+    managed_policy_arns   = []
+    max_session_duration  = 3600
+    name                  = "bjit-30251-tfassign-dev-app-role-apse2"
+    name_prefix           = null
+    path                  = "/"
+    permissions_boundary  = null
+    tags                  = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all              = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    unique_id             = "AROAZY57Z2NASDPWS7HXF"
+}
+
+# aws_iam_role_policy_attachment.app[0]:
+resource "aws_iam_role_policy_attachment" "app" {
+    id         = "bjit-30251-tfassign-dev-app-role-apse2-20261027045052032000000001"
+    policy_arn = "arn:aws:iam::672027759425:policy/bjit-30251-tfassign-dev-app-policy-apse2"
+    role       = "bjit-30251-tfassign-dev-app-role-apse2"
+}
+
+# aws_s3_bucket.app[0]:
+resource "aws_s3_bucket" "app" {
+    acceleration_status         = null
+    arn                         = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2"
+    bucket                      = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    bucket_domain_name          = "bjit-30251-tfassign-dev-app-bucket-apse2.s3.amazonaws.com"
+    bucket_prefix               = null
+    bucket_regional_domain_name = "bjit-30251-tfassign-dev-app-bucket-apse2.s3.ap-southeast-2.amazonaws.com"
+    force_destroy               = true
+    hosted_zone_id              = "Z1WCIGYICN2BYD"
+    id                          = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    object_lock_enabled         = false
+    policy                      = null
+    region                      = "ap-southeast-2"
+    request_payer               = "BucketOwner"
+    tags                        = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all                    = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+
+    grant {
+        id          = "729829ffd84258e3cbc906cd92163d191e5453e13979f2b61b0facc58515726b"
+        permissions = [
+            "FULL_CONTROL",
+        ]
+        type        = "CanonicalUser"
+        uri         = null
+    }
+
+    server_side_encryption_configuration {
+        rule {
+            bucket_key_enabled = false
+
+            apply_server_side_encryption_by_default {
+                kms_master_key_id = null
+                sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+    versioning {
+        enabled    = false
+        mfa_delete = false
+    }
+}
+
+# aws_s3_bucket_lifecycle_configuration.app[0]:
+resource "aws_s3_bucket_lifecycle_configuration" "app" {
+    bucket                                 = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    expected_bucket_owner                  = null
+    id                                     = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    transition_default_minimum_object_size = "all_storage_classes_128K"
+
+    rule {
+        id     = "expire-old-objects"
+        prefix = null
+        status = "Enabled"
+
+        expiration {
+            days                         = 7
+            expired_object_delete_marker = false
+        }
+
+        filter {
+            prefix = null
+        }
+    }
+}
+
+# aws_s3_bucket_ownership_controls.app:
+resource "aws_s3_bucket_ownership_controls" "app" {
+    bucket = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    id     = "bjit-30251-tfassign-dev-app-bucket-apse2"
+
+    rule {
+        object_ownership = "BucketOwnerEnforced"
+    }
+}
+
+# aws_s3_bucket_public_access_block.app:
+resource "aws_s3_bucket_public_access_block" "app" {
+    block_public_acls       = true
+    block_public_policy     = true
+    bucket                  = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    id                      = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    ignore_public_acls      = true
+    restrict_public_buckets = true
+}
+
+# aws_s3_bucket_versioning.app:
+resource "aws_s3_bucket_versioning" "app" {
+    bucket                = "bjit-30251-tfassign-dev-app-bucket-apse2"
+    expected_bucket_owner = null
+    id                    = "bjit-30251-tfassign-dev-app-bucket-apse2"
+
+    versioning_configuration {
+        mfa_delete = null
+        status     = "Suspended"
+    }
+}
+
+# aws_security_group.app:
+resource "aws_security_group" "app" {
+    arn                    = "arn:aws:ec2:ap-southeast-2:672027759425:security-group/sg-0b4f9288e3debad03"
+    description            = "HTTPS from allowed CIDRs"
+    egress                 = []
+    id                     = "sg-0b4f9288e3debad03"
+    ingress                = [
+        {
+            cidr_blocks      = [
+                "10.0.0.0/16",
+            ]
+            description      = "HTTPS from 10.0.0.0/16"
+            from_port        = 443
+            ipv6_cidr_blocks = []
+            prefix_list_ids  = []
+            protocol         = "tcp"
+            security_groups  = []
+            self             = false
+            to_port          = 443
+        },
+    ]
+    name                   = "bjit-30251-tfassign-dev-app-sg-apse2"
+    name_prefix            = null
+    owner_id               = "672027759425"
+    revoke_rules_on_delete = false
+    tags                   = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all               = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    vpc_id                 = "vpc-03b03477c8b77383c"
+}
+
+# aws_ssm_parameter.app["app_name"]:
+resource "aws_ssm_parameter" "app" {
+    allowed_pattern = null
+    arn             = "arn:aws:ssm:ap-southeast-2:672027759425:parameter/tfassign/dev/app_name"
+    data_type       = "text"
+    description     = null
+    id              = "/tfassign/dev/app_name"
+    key_id          = null
+    name            = "/tfassign/dev/app_name"
+    tags            = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all        = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tier            = "Standard"
+    type            = "String"
+    value           = (sensitive value)
+    value_wo        = (write-only attribute)
+    version         = 1
+}
+
+# aws_ssm_parameter.app["feature_flag"]:
+resource "aws_ssm_parameter" "app" {
+    allowed_pattern = null
+    arn             = "arn:aws:ssm:ap-southeast-2:672027759425:parameter/tfassign/dev/feature_flag"
+    data_type       = "text"
+    description     = null
+    id              = "/tfassign/dev/feature_flag"
+    key_id          = null
+    name            = "/tfassign/dev/feature_flag"
+    tags            = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all        = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tier            = "Standard"
+    type            = "String"
+    value           = (sensitive value)
+    value_wo        = (write-only attribute)
+    version         = 1
+}
+
+# aws_ssm_parameter.app["log_level"]:
+resource "aws_ssm_parameter" "app" {
+    allowed_pattern = null
+    arn             = "arn:aws:ssm:ap-southeast-2:672027759425:parameter/tfassign/dev/log_level"
+    data_type       = "text"
+    description     = null
+    id              = "/tfassign/dev/log_level"
+    key_id          = null
+    name            = "/tfassign/dev/log_level"
+    tags            = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tags_all        = {
+        "CostCenter"  = "training"
+        "Environment" = "dev"
+        "ManagedBy"   = "terraform"
+        "Owner"       = "Md-Rashedul-Islam"
+        "Project"     = "tfassign"
+    }
+    tier            = "Standard"
+    type            = "String"
+    value           = (sensitive value)
+    value_wo        = (write-only attribute)
+    version         = 1
+}
+
+
+Outputs:
+
+dynamodb_table_name = "bjit-30251-tfassign-dev-config-table-apse2"
+iam_policy_arn = "arn:aws:iam::672027759425:policy/bjit-30251-tfassign-dev-app-policy-apse2"
+iam_role_arn = "arn:aws:iam::672027759425:role/bjit-30251-tfassign-dev-app-role-apse2"
+log_group_names = [
+    "/bjit-30251-tfassign-dev/app",
+    "/bjit-30251-tfassign-dev/worker",
+]
+s3_bucket_arn = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2"
+s3_bucket_name = "bjit-30251-tfassign-dev-app-bucket-apse2"
+security_group_id = "sg-0b4f9288e3debad03"
+ssm_parameter_names = [
+    "/tfassign/dev/app_name",
+    "/tfassign/dev/feature_flag",
+    "/tfassign/dev/log_level",
+]

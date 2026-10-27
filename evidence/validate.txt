@@ -1,0 +1,18 @@
+
+Error: Reference to undeclared input variable
+
+  on ssm.tf line 2, in resource "aws_ssm_parameter" "app":
+   2:   for_each = var.enable_ssm_parameters ? var.ssm_parameter : {} #error
+
+An input variable with the name "ssm_parameter" has not been declared. Did
+you mean "ssm_parameters"?
+
+Error: Reference to undeclared input variable
+
+  on ssm.tf line 2, in resource "aws_ssm_parameter" "app":
+   2:   for_each = var.enable_ssm_parameters ? var.ssm_parameter : {} #error
+
+An input variable with the name "ssm_parameter" has not been declared. Did
+you mean "ssm_parameters"?
+Success! The configuration is valid.
+

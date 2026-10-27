@@ -1,0 +1,3 @@
+/usr/bin/sh: line 1: pre-commit: command not found
+An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?
+Check the log at C:\Users\BJIT\.cache\pre-commit\pre-commit.log

@@ -1,0 +1,15 @@
+dynamodb_table_name = "bjit-30251-tfassign-dev-config-table-apse2"
+iam_policy_arn = "arn:aws:iam::672027759425:policy/bjit-30251-tfassign-dev-app-policy-apse2"
+iam_role_arn = "arn:aws:iam::672027759425:role/bjit-30251-tfassign-dev-app-role-apse2"
+log_group_names = [
+  "/bjit-30251-tfassign-dev/app",
+  "/bjit-30251-tfassign-dev/worker",
+]
+s3_bucket_arn = "arn:aws:s3:::bjit-30251-tfassign-dev-app-bucket-apse2"
+s3_bucket_name = "bjit-30251-tfassign-dev-app-bucket-apse2"
+security_group_id = "sg-0b4f9288e3debad03"
+ssm_parameter_names = [
+  "/tfassign/dev/app_name",
+  "/tfassign/dev/feature_flag",
+  "/tfassign/dev/log_level",
+]
