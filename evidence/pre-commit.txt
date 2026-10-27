@@ -1,3 +1,17 @@
 /usr/bin/sh: line 1: pre-commit: command not found
 An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?
 Check the log at C:\Users\BJIT\.cache\pre-commit\pre-commit.log
+[INFO] Initializing environment for https://github.com/antonbabenko/pre-commit-terraform.
+Terraform fmt............................................................Failed
+- hook id: terraform_fmt
+- files were modified by this hook
+Terraform validate.......................................................Failed
+- hook id: terraform_validate
+- files were modified by this hook
+Terraform validate with tflint...........................................Failed
+- hook id: terraform_tflint
+- files were modified by this hook
+
+[0m[32mCommand 'tflint --init' successfully done:[0m
+All plugins are already installed
+
