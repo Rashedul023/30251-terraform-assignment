@@ -51,5 +51,4 @@ lint:
 	tflint 2>&1 | tee -a evidence/tflint.txt
 	pre-commit run --all-files 2>&1 | tee -a evidence/pre-commit.txt
 
-# Full evidence run in the required order (errors are appended to the same files)
 evidence: env-info init fmt validate plan-dev apply-dev output-dev state-dev show-dev destroy-dev state-after-destroy plan-staging plan-prod
